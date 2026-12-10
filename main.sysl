@@ -216,7 +216,7 @@ main(args: []string) -> Result[unit, string]
     // A basename, so the demo can be told to write somewhere else.
     val base = if args.len > 1 then args[1] else "cairo-demo"
 
-    print(f"cairo ${version()}%s")
+    println(f"cairo ${version()}%s")
 
     render(image_surface(Format.Argb32, int(WIDTH), int(HEIGHT)), "image")?
 
@@ -234,18 +234,18 @@ main(args: []string) -> Result[unit, string]
     if !st.ok()
         return Err(f"writing $name%s went wrong: $st%s")
 
-    print(f"  wrote $name%s")
+    println(f"  wrote $name%s")
 
     // In points, at 72 to the inch — so the same 640 by 400 drawing is a card about nine inches
     // wide. Nothing in `draw` changes to make that true.
     render(pdf_surface(f"$base%s.pdf", WIDTH, HEIGHT), "PDF")?
-    print(f"  wrote $base%s.pdf")
+    println(f"  wrote $base%s.pdf")
 
     render(svg_surface(f"$base%s.svg", WIDTH, HEIGHT), "SVG")?
-    print(f"  wrote $base%s.svg")
+    println(f"  wrote $base%s.svg")
 
     render(ps_surface(f"$base%s.ps", WIDTH, HEIGHT), "PostScript")?
-    print(f"  wrote $base%s.ps")
+    println(f"  wrote $base%s.ps")
 
     Ok(())
 end main
